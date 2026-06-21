@@ -1,0 +1,47 @@
+{
+  "name": "Hollowmere",
+  "day": 0,
+  "population": 6,
+  "founded_year": "40 years ago, on the shore of the mere",
+  "locations": [
+    "the Cistern Square",
+    "Ferro's Well-House",
+    "the Linn Smallholding",
+    "the Drowned Otter inn",
+    "the Mere-Chapel",
+    "the old Mere shore",
+    "the Council Stone"
+  ],
+  "resources": {
+    "water": 40.0,
+    "food": 30.0,
+    "coin": 50.0
+  },
+  "water_ration": 0.7,
+  "public_mood": 0.55,
+  "systems": {
+    "cistern_capacity": 120.0,
+    "water_per_person": 2.0,
+    "food_per_person": 2.0,
+    "sanitation": 0.65,
+    "disease_risk": 0.18,
+    "well": {
+      "aquifer_health": 0.7,
+      "pump_working": true,
+      "max_inflow": 18.0
+    },
+    "farm": {
+      "water_demand": 8.0,
+      "yield": 16.0
+    }
+  },
+  "council": {
+    "head": "Brenna Vask",
+    "members": ["Brenna Vask", "Wren Aldous", "Oda Linn"],
+    "standing_orders": [
+      "Water is rationed to 70% of free draw until the cistern recovers.",
+      "The well-house is off-limits after dark by order of the council."
+    ]
+  },
+  "history_file": "logs/day-000.md"
+}
