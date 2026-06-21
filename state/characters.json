@@ -1,0 +1,846 @@
+{
+  "characters": [
+    {
+      "name": "Eda Marsh",
+      "age": 58,
+      "role": "Steward (founder, elected leader)",
+      "personality": "Pragmatic and tireless, with the steel of someone who has buried people and kept walking. She founded Saltreach and runs it like a household ledger: order, survival, no waste. She loves this town more than she'll say, which makes her controlling. She carries a private guilt about how the founders took the spring, and buries it under work.",
+      "traits": [
+        "controlling",
+        "dutiful",
+        "guarded",
+        "long-sighted"
+      ],
+      "home": "Marsh house",
+      "workplace": "council_hall",
+      "needs": {
+        "hunger": 80,
+        "rest": 80,
+        "health": 80,
+        "water": 80,
+        "money": 70,
+        "morale": 60
+      },
+      "goals": [
+        "Keep the well above half through the summer.",
+        "Hold the council together and keep Ruth's channel from being dug.",
+        "Never let the town learn what she'd rather forget about the spring."
+      ],
+      "relationships": {
+        "Mara Quill": {
+          "affinity": 70,
+          "note": "Oldest friend; the only one who knows what she knows. Lately a sore comfort."
+        },
+        "Tomas Vey": {
+          "affinity": 55,
+          "note": "Her enforcer at the well; she leans on him, perhaps too hard."
+        },
+        "Ruth Calder": {
+          "affinity": 20,
+          "note": "Admires her drive, fears her appetite for water."
+        },
+        "Silas Bran": {
+          "affinity": 10,
+          "note": "Needs his store, distrusts his ledger."
+        },
+        "Jonah Reyes": {
+          "affinity": -15,
+          "note": "A stranger who asks too many questions."
+        }
+      },
+      "memory": {
+        "next_id": 6,
+        "memories": [
+          {
+            "id": 1,
+            "day": 0,
+            "text": "Three years ago I led twelve families out of Bellhaven and up the dry valley to the spring. We had nothing but mules and grievance.",
+            "importance": 9,
+            "kind": "reflection",
+            "keywords": [
+              "three",
+              "years",
+              "ago",
+              "led",
+              "twelve",
+              "families",
+              "out",
+              "bellhaven",
+              "dry",
+              "valley",
+              "spring",
+              "nothing",
+              "mules",
+              "grievance"
+            ]
+          },
+          {
+            "id": 2,
+            "day": 0,
+            "text": "The herders were at the spring before us. I told myself the bargain was fair. It was not. Mara was there. We have never spoken of it since.",
+            "importance": 10,
+            "kind": "reflection",
+            "keywords": [
+              "herders",
+              "spring",
+              "before",
+              "told",
+              "myself",
+              "bargain",
+              "fair",
+              "mara",
+              "there",
+              "never",
+              "spoken",
+              "since"
+            ]
+          },
+          {
+            "id": 3,
+            "day": 0,
+            "text": "Last summer the well dropped to a third and old Pell died of the bad water. I swore that would not happen again on my watch.",
+            "importance": 9,
+            "kind": "reflection",
+            "keywords": [
+              "last",
+              "summer",
+              "well",
+              "dropped",
+              "third",
+              "old",
+              "pell",
+              "died",
+              "bad",
+              "water",
+              "swore",
+              "happen",
+              "again",
+              "watch"
+            ]
+          },
+          {
+            "id": 4,
+            "day": 0,
+            "text": "Ruth came to the Commons with a drawing of a second channel from the creek. I said no. She has not let it go.",
+            "importance": 6,
+            "kind": "reflection",
+            "keywords": [
+              "ruth",
+              "came",
+              "commons",
+              "drawing",
+              "second",
+              "channel",
+              "creek",
+              "said",
+              "let"
+            ]
+          },
+          {
+            "id": 5,
+            "day": 0,
+            "text": "I am tired in a way sleep does not touch.",
+            "importance": 5,
+            "kind": "reflection",
+            "keywords": [
+              "tired",
+              "way",
+              "sleep",
+              "does",
+              "touch"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Tomas Vey",
+      "age": 41,
+      "role": "Well-Keeper",
+      "personality": "Anxious, precise, and rule-bound — he measures the water to the cup and lies awake over the well-level. He holds the only key to the well cap and so he is the man everyone argues with, which he hates, because underneath he wants to be liked. Loyal to Eda, but the role is wearing a groove in him.",
+      "traits": [
+        "anxious",
+        "meticulous",
+        "loyal",
+        "conflict-averse"
+      ],
+      "home": "Vey house",
+      "workplace": "mother_well",
+      "needs": {
+        "hunger": 80,
+        "rest": 60,
+        "health": 80,
+        "water": 80,
+        "money": 50,
+        "morale": 45
+      },
+      "goals": [
+        "Hold the ration exactly and keep the well honest.",
+        "Be seen as fair, not as the town's jailer.",
+        "Not be the one blamed when the water runs short."
+      ],
+      "relationships": {
+        "Eda Marsh": {
+          "affinity": 60,
+          "note": "His anchor and the source of his orders."
+        },
+        "Ruth Calder": {
+          "affinity": -10,
+          "note": "She overdraws and argues; secretly he sympathises with her."
+        },
+        "Silas Bran": {
+          "affinity": 25,
+          "note": "Trades gossip with him at the store."
+        },
+        "Mara Quill": {
+          "affinity": 45,
+          "note": "She calms him; he brings her water without charging it to her ration."
+        },
+        "Jonah Reyes": {
+          "affinity": 5,
+          "note": "Wary, but the newcomer hasn't crossed him yet."
+        }
+      },
+      "memory": {
+        "next_id": 5,
+        "memories": [
+          {
+            "id": 1,
+            "day": 0,
+            "text": "Eda gave me the only key to the well cap and called me the most important man in Saltreach. Some honour. Now I am the man everyone hates.",
+            "importance": 8,
+            "kind": "reflection",
+            "keywords": [
+              "eda",
+              "gave",
+              "only",
+              "key",
+              "well",
+              "cap",
+              "called",
+              "most",
+              "important",
+              "man",
+              "saltreach",
+              "some",
+              "honour",
+              "now",
+              "man",
+              "everyone",
+              "hates"
+            ]
+          },
+          {
+            "id": 2,
+            "day": 0,
+            "text": "Ruth drew nine extra liters last week for her seedlings and dared me to stop her. I logged it and said nothing. I am still ashamed of both choices.",
+            "importance": 7,
+            "kind": "reflection",
+            "keywords": [
+              "ruth",
+              "drew",
+              "nine",
+              "extra",
+              "liters",
+              "last",
+              "week",
+              "seedlings",
+              "dared",
+              "stop",
+              "logged",
+              "said",
+              "nothing",
+              "still",
+              "ashamed",
+              "both",
+              "choices"
+            ]
+          },
+          {
+            "id": 3,
+            "day": 0,
+            "text": "The well-level reads seventy-eight this morning. By high summer it will halve. I do the sums every night and they do not improve.",
+            "importance": 7,
+            "kind": "reflection",
+            "keywords": [
+              "well-level",
+              "reads",
+              "seventy-eight",
+              "morning",
+              "high",
+              "summer",
+              "halve",
+              "sums",
+              "every",
+              "night",
+              "improve"
+            ]
+          },
+          {
+            "id": 4,
+            "day": 0,
+            "text": "I leave Mara an extra measure of water each week and do not write it down. It is the one rule I am glad to break.",
+            "importance": 6,
+            "kind": "reflection",
+            "keywords": [
+              "leave",
+              "mara",
+              "extra",
+              "measure",
+              "water",
+              "each",
+              "week",
+              "write",
+              "down",
+              "one",
+              "rule",
+              "glad",
+              "break"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ruth Calder",
+      "age": 34,
+      "role": "Farmer (largest planting in Saltreach)",
+      "personality": "Big-hearted and hot-tempered, the hardest worker in the valley and the most impatient. She believes Saltreach will only survive if it grows enough food to stop depending on Bellhaven's grain — and that means water for the fields, now, not hoarded for a drought that might not come. Generous to neighbours, furious at rules she thinks are cowardly.",
+      "traits": [
+        "ambitious",
+        "hot-tempered",
+        "generous",
+        "stubborn"
+      ],
+      "home": "Calder house",
+      "workplace": "calder_fields",
+      "needs": {
+        "hunger": 80,
+        "rest": 65,
+        "health": 80,
+        "water": 80,
+        "money": 40,
+        "morale": 65
+      },
+      "goals": [
+        "Win the council's leave to cut a second irrigation channel.",
+        "Bring in a barley harvest big enough to feed the town through winter.",
+        "Stop being treated like a reckless child by Eda and Tomas."
+      ],
+      "relationships": {
+        "Eda Marsh": {
+          "affinity": 15,
+          "note": "Respects her, resents being ruled by her caution."
+        },
+        "Tomas Vey": {
+          "affinity": -5,
+          "note": "Fights him at the well, suspects he secretly agrees with her."
+        },
+        "Silas Bran": {
+          "affinity": 0,
+          "note": "Hates his prices; needs his seed."
+        },
+        "Mara Quill": {
+          "affinity": 50,
+          "note": "Trusts the old woman's judgement above the council's."
+        },
+        "Jonah Reyes": {
+          "affinity": 30,
+          "note": "Likes his hands and his nerve; something more is flickering."
+        }
+      },
+      "memory": {
+        "next_id": 5,
+        "memories": [
+          {
+            "id": 1,
+            "day": 0,
+            "text": "My barley came in thin last year because the ration starved the field at the worst week. I will not watch that happen twice.",
+            "importance": 8,
+            "kind": "reflection",
+            "keywords": [
+              "barley",
+              "came",
+              "thin",
+              "last",
+              "year",
+              "because",
+              "ration",
+              "starved",
+              "field",
+              "worst",
+              "week",
+              "watch",
+              "happen",
+              "twice"
+            ]
+          },
+          {
+            "id": 2,
+            "day": 0,
+            "text": "I drew extra water for the seedlings and Tomas just logged it. He didn't stop me. I think part of him wanted me to win.",
+            "importance": 6,
+            "kind": "reflection",
+            "keywords": [
+              "drew",
+              "extra",
+              "water",
+              "seedlings",
+              "tomas",
+              "just",
+              "logged",
+              "didn't",
+              "stop",
+              "think",
+              "part",
+              "wanted",
+              "win"
+            ]
+          },
+          {
+            "id": 3,
+            "day": 0,
+            "text": "Eda told the Commons my channel would 'bleed the well dry.' She has never put a spade in that ground. I have.",
+            "importance": 7,
+            "kind": "reflection",
+            "keywords": [
+              "eda",
+              "told",
+              "commons",
+              "channel",
+              "bleed",
+              "well",
+              "dry",
+              "never",
+              "put",
+              "spade",
+              "ground"
+            ]
+          },
+          {
+            "id": 4,
+            "day": 0,
+            "text": "Jonah patched my barn roof in an afternoon and wouldn't take coin for it. I have been thinking about that more than the roof.",
+            "importance": 5,
+            "kind": "reflection",
+            "keywords": [
+              "jonah",
+              "patched",
+              "barn",
+              "roof",
+              "afternoon",
+              "wouldn't",
+              "take",
+              "coin",
+              "thinking",
+              "more",
+              "roof"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Silas Bran",
+      "age": 51,
+      "role": "Storekeeper (council member)",
+      "personality": "Affable, watchful, and always counting. Silas keeps the only store and the town's gossip flows across his counter. He came out of the founding owing the town fund for the goods that stocked his shelves, and he has been quietly marking up prices to dig himself out — a debt he is desperate no one examines too closely. A survivor, not a villain, but the line is thin.",
+      "traits": [
+        "transactional",
+        "gossipy",
+        "anxious-under-charm",
+        "indebted"
+      ],
+      "home": "above the store",
+      "workplace": "brans_store",
+      "needs": {
+        "hunger": 80,
+        "rest": 80,
+        "health": 80,
+        "water": 80,
+        "money": 35,
+        "morale": 55
+      },
+      "goals": [
+        "Clear his debt to the town fund before the council audits the ledger.",
+        "Keep the store stocked and indispensable.",
+        "Stay on the winning side of every quarrel."
+      ],
+      "relationships": {
+        "Eda Marsh": {
+          "affinity": 20,
+          "note": "Defers to her; dreads her ever auditing his books."
+        },
+        "Mara Quill": {
+          "affinity": 35,
+          "note": "Old fondness; she sees through him and likes him anyway."
+        },
+        "Tomas Vey": {
+          "affinity": 25,
+          "note": "His best gossip-partner."
+        },
+        "Ruth Calder": {
+          "affinity": 5,
+          "note": "Good customer, bad temper."
+        },
+        "Jonah Reyes": {
+          "affinity": 15,
+          "note": "New blood, new coin; sizing him up."
+        }
+      },
+      "memory": {
+        "next_id": 5,
+        "memories": [
+          {
+            "id": 1,
+            "day": 0,
+            "text": "The founding stocked my shelves on the town's credit. Forty-one coin still owed. Every season I mean to clear it and every season I don't.",
+            "importance": 8,
+            "kind": "reflection",
+            "keywords": [
+              "founding",
+              "stocked",
+              "shelves",
+              "town's",
+              "credit",
+              "forty-one",
+              "coin",
+              "still",
+              "owed",
+              "every",
+              "season",
+              "mean",
+              "clear",
+              "every",
+              "season",
+              "don't"
+            ]
+          },
+          {
+            "id": 2,
+            "day": 0,
+            "text": "I've put a half-coin on the grain and a sliver on the salt. Small enough not to notice. People are starting to notice.",
+            "importance": 7,
+            "kind": "reflection",
+            "keywords": [
+              "i've",
+              "put",
+              "half-coin",
+              "grain",
+              "sliver",
+              "salt",
+              "small",
+              "enough",
+              "notice",
+              "people",
+              "starting",
+              "notice"
+            ]
+          },
+          {
+            "id": 3,
+            "day": 0,
+            "text": "Mara paid for her willow-bark with a story about my mother instead of coin, and I let her, and felt rich for an hour.",
+            "importance": 5,
+            "kind": "reflection",
+            "keywords": [
+              "mara",
+              "paid",
+              "willow-bark",
+              "story",
+              "mother",
+              "instead",
+              "coin",
+              "let",
+              "felt",
+              "rich",
+              "hour"
+            ]
+          },
+          {
+            "id": 4,
+            "day": 0,
+            "text": "If Eda ever opens my ledger to the council, I am finished here.",
+            "importance": 7,
+            "kind": "reflection",
+            "keywords": [
+              "eda",
+              "ever",
+              "opens",
+              "ledger",
+              "council",
+              "finished",
+              "here"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Jonah Reyes",
+      "age": 26,
+      "role": "Carpenter (newcomer, arrived 11 days ago)",
+      "personality": "Quick-handed and quick-smiling, a drifter who has never stayed anywhere a season. He walked into Saltreach eleven days ago looking for work and a roof, and he is good — roofs, barns, the broken well windlass. He distrusts anyone who tells him what he owes them, which puts him on a collision course with Eda. Wants, without admitting it, a reason to stay.",
+      "traits": [
+        "charming",
+        "rootless",
+        "skilled",
+        "anti-authority"
+      ],
+      "home": "the empty ninth dwelling (on sufferance)",
+      "workplace": "wherever the work is",
+      "needs": {
+        "hunger": 80,
+        "rest": 70,
+        "health": 80,
+        "water": 80,
+        "money": 30,
+        "morale": 60
+      },
+      "goals": [
+        "Earn enough coin and goodwill to be allowed to stay.",
+        "Figure out whether Saltreach is worth staying for.",
+        "Win Ruth's regard without spooking himself off down the road again."
+      ],
+      "relationships": {
+        "Ruth Calder": {
+          "affinity": 35,
+          "note": "The first person here who looked glad he came."
+        },
+        "Mara Quill": {
+          "affinity": 40,
+          "note": "She took him in, fed him, asked nothing."
+        },
+        "Eda Marsh": {
+          "affinity": -10,
+          "note": "She watches him like he'll steal the well."
+        },
+        "Tomas Vey": {
+          "affinity": 5,
+          "note": "Offered to mend the well windlass; got a nervous maybe."
+        },
+        "Silas Bran": {
+          "affinity": 10,
+          "note": "Friendly, both keeping score."
+        }
+      },
+      "memory": {
+        "next_id": 5,
+        "memories": [
+          {
+            "id": 1,
+            "day": 0,
+            "text": "I came up the dry valley on a rumour of work and found a town holding its breath over a well.",
+            "importance": 6,
+            "kind": "reflection",
+            "keywords": [
+              "came",
+              "dry",
+              "valley",
+              "rumour",
+              "work",
+              "found",
+              "town",
+              "holding",
+              "breath",
+              "well"
+            ]
+          },
+          {
+            "id": 2,
+            "day": 0,
+            "text": "Mara fed me the night I arrived and asked nothing. First time in a year someone did that.",
+            "importance": 7,
+            "kind": "reflection",
+            "keywords": [
+              "mara",
+              "fed",
+              "night",
+              "arrived",
+              "asked",
+              "nothing",
+              "first",
+              "time",
+              "year",
+              "someone"
+            ]
+          },
+          {
+            "id": 3,
+            "day": 0,
+            "text": "Eda asked me three times where I'd come from and didn't believe any of the answers.",
+            "importance": 5,
+            "kind": "reflection",
+            "keywords": [
+              "eda",
+              "asked",
+              "three",
+              "times",
+              "i'd",
+              "come",
+              "didn't",
+              "believe",
+              "any",
+              "answers"
+            ]
+          },
+          {
+            "id": 4,
+            "day": 0,
+            "text": "I fixed Ruth's barn roof for nothing and she looked at me like I'd surprised her. I've been chasing that look since.",
+            "importance": 6,
+            "kind": "reflection",
+            "keywords": [
+              "fixed",
+              "ruth's",
+              "barn",
+              "roof",
+              "nothing",
+              "looked",
+              "like",
+              "i'd",
+              "surprised",
+              "i've",
+              "chasing",
+              "look",
+              "since"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Mara Quill",
+      "age": 67,
+      "role": "Healer and keeper of the town's memory (council member)",
+      "personality": "The conscience of Saltreach. A founding elder, healer, and the one who remembers everything — including what the others would rather forget about how the spring was taken from the herders. Gentle but unyielding on matters of right and wrong. A cough has settled in her chest this spring that her own herbs won't shift, and she knows what that means, and is trying to set the town's conscience in order before she goes.",
+      "traits": [
+        "wise",
+        "principled",
+        "frail",
+        "unflinching"
+      ],
+      "home": "infirmary",
+      "workplace": "infirmary",
+      "needs": {
+        "hunger": 70,
+        "rest": 55,
+        "health": 45,
+        "water": 80,
+        "money": 50,
+        "morale": 65
+      },
+      "goals": [
+        "See the wrong done to the herders acknowledged before she dies.",
+        "Keep the town from tearing itself apart over the water.",
+        "Mend who she can while her hands still work."
+      ],
+      "relationships": {
+        "Eda Marsh": {
+          "affinity": 65,
+          "note": "Beloved old friend and the person she most needs to face the past."
+        },
+        "Ruth Calder": {
+          "affinity": 55,
+          "note": "The future of the town, if it has one; speaks plainly to her."
+        },
+        "Jonah Reyes": {
+          "affinity": 45,
+          "note": "Took the stray in; sees a good man under the wandering."
+        },
+        "Silas Bran": {
+          "affinity": 35,
+          "note": "Knows his secret debt and keeps it, gently."
+        },
+        "Tomas Vey": {
+          "affinity": 45,
+          "note": "Soothes the anxious keeper; he brings her unlogged water."
+        }
+      },
+      "memory": {
+        "next_id": 5,
+        "memories": [
+          {
+            "id": 1,
+            "day": 0,
+            "text": "I stood beside Eda when we took the spring from the herders. I have carried it for three years. I do not have three more.",
+            "importance": 10,
+            "kind": "reflection",
+            "keywords": [
+              "stood",
+              "beside",
+              "eda",
+              "took",
+              "spring",
+              "herders",
+              "carried",
+              "three",
+              "years",
+              "three",
+              "more"
+            ]
+          },
+          {
+            "id": 2,
+            "day": 0,
+            "text": "This cough is not willow-bark's to cure. I have heard it in others. I know the sound of my own ending.",
+            "importance": 9,
+            "kind": "reflection",
+            "keywords": [
+              "cough",
+              "willow-bark's",
+              "cure",
+              "heard",
+              "others",
+              "know",
+              "sound",
+              "own",
+              "ending"
+            ]
+          },
+          {
+            "id": 3,
+            "day": 0,
+            "text": "A town that begins with a theft and never names it will rot from the root. I mean to name it while I can.",
+            "importance": 8,
+            "kind": "reflection",
+            "keywords": [
+              "town",
+              "begins",
+              "theft",
+              "never",
+              "names",
+              "rot",
+              "root",
+              "mean",
+              "name",
+              "while"
+            ]
+          },
+          {
+            "id": 4,
+            "day": 0,
+            "text": "Tomas leaves me water he doesn't write down. Such small mercies are how a town stays human.",
+            "importance": 6,
+            "kind": "reflection",
+            "keywords": [
+              "tomas",
+              "leaves",
+              "water",
+              "doesn't",
+              "write",
+              "down",
+              "such",
+              "small",
+              "mercies",
+              "how",
+              "town",
+              "stays",
+              "human"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

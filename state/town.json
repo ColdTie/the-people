@@ -1,0 +1,96 @@
+{
+  "name": "Saltreach",
+  "day": 0,
+  "season": "late spring",
+  "calendar": "Year 3 of the settlement, the first warm days before summer",
+  "summary": "A village of a few dozen souls at the head of Salt Creek, built around a single deep well. The creek runs fresh in spring and turns low and brackish by high summer, so the well is the town's life — and whoever holds the well holds the town.",
+  "locations": [
+    {
+      "id": "mother_well",
+      "name": "The Mother Well",
+      "desc": "A stone-collared deep well at the town's centre, the only reliable fresh water. Drawn on a ration and kept under lock by the Well-Keeper."
+    },
+    {
+      "id": "salt_creek",
+      "name": "Salt Creek",
+      "desc": "The seasonal creek that gives the town its name. Fresh now, but it drops and turns brackish as summer comes. Used for washing and what little irrigation the rations allow."
+    },
+    {
+      "id": "council_hall",
+      "name": "The Commons",
+      "desc": "A long timber hall that doubles as meeting place and council room. The town's decisions are argued out here."
+    },
+    {
+      "id": "brans_store",
+      "name": "Bran's Store",
+      "desc": "The only shop: grain, salt, tools, thread, and gossip. Silas Bran keeps the ledger — and his thumb on the scale."
+    },
+    {
+      "id": "calder_fields",
+      "name": "Calder Fields",
+      "desc": "Ruth Calder's barley and bean plots on the south slope, the largest planting in Saltreach and the thirstiest."
+    },
+    {
+      "id": "infirmary",
+      "name": "Mara's Cottage",
+      "desc": "Mara Quill's cottage and the nearest thing to an infirmary, hung with dried herbs. People come here to be mended and to remember."
+    },
+    {
+      "id": "midden_ditch",
+      "name": "The Midden Ditch",
+      "desc": "The drainage cut below the houses where waste runs off toward the lower creek. Nobody likes to think about it; everyone lives downstream of someone."
+    }
+  ],
+  "systems": {
+    "water": {
+      "well_level": 78,
+      "daily_recharge": 4,
+      "ration_liters": 12,
+      "creek_state": "fresh",
+      "notes": "Rationing is enforced by the Well-Keeper. Overdraws are the town's sharpest quarrel."
+    },
+    "food": {
+      "grain_store": 60,
+      "harvest_outlook": "uncertain — depends on whether the fields get water",
+      "store_stock": 70
+    },
+    "housing": {
+      "dwellings": 9,
+      "occupied": 8,
+      "condition": "mostly sound; two roofs need a carpenter's hand"
+    },
+    "sewage": {
+      "midden_state": "manageable",
+      "contamination_risk": "low for now, rising as the creek drops",
+      "notes": "If waste fouls the lower creek in summer, sickness follows."
+    },
+    "work": {
+      "town_fund": 240,
+      "roles": {
+        "steward": "Eda Marsh",
+        "well_keeper": "Tomas Vey",
+        "storekeeper": "Silas Bran",
+        "healer": "Mara Quill"
+      }
+    },
+    "politics": {
+      "structure": "An elected Steward (Eda Marsh) leads a council of three that meets in the Commons. Big decisions — rationing, the fund, disputes — are meant to be put to the council.",
+      "council": [
+        "Eda Marsh",
+        "Mara Quill",
+        "Silas Bran"
+      ],
+      "open_questions": [
+        "Should Ruth Calder be allowed to cut a second channel to water the fields, when it may drop the well?",
+        "What is owed, if anything, to the herders who used the spring before the founders came?"
+      ]
+    }
+  },
+  "tensions": [
+    "Ruth wants water for the fields; Eda and Tomas want it hoarded for the summer. The well cannot serve both.",
+    "Silas owes the town fund and quietly marks up his prices to claw out of debt; people are starting to notice.",
+    "Jonah, the newcomer, distrusts the council and the council distrusts him.",
+    "Only Mara — and Eda — remember exactly how the founders took the spring."
+  ],
+  "events": []
+}
