@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bellwater — a town that decides for itself</title>
+<style>
+  :root {
+    --ink: #2b2622; --faint: #7a6f64; --line: #ddd2c4; --paper: #f4ece0;
+    --card: #fbf6ec; --bell: #3a6f7a; --warm: #b5733a; --warn: #a23b2c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 16px/1.55 Georgia, 'Iowan Old Style', serif;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 2.2rem 1.2rem 5rem; }
+  header h1 { font-size: 2.5rem; margin: 0 0 .2rem; letter-spacing: .01em; }
+  header .sub { color: var(--faint); font-style: italic; margin-bottom: 1.4rem; }
+  .founding { background: var(--card); border: 1px solid var(--line);
+    border-left: 4px solid var(--bell); padding: 1rem 1.2rem; border-radius: 4px;
+    margin-bottom: 1.8rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0 2rem; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+    padding: .35rem .9rem; font-size: .9rem; }
+  .stat b { color: var(--bell); }
+  h2 { font-size: 1.4rem; border-bottom: 1px solid var(--line); padding-bottom: .3rem;
+    margin-top: 2.4rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1rem; }
+  .person { background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+    padding: 1rem 1.1rem; }
+  .person h3 { margin: 0 0 .1rem; font-size: 1.2rem; }
+  .person .role { color: var(--warm); font-style: italic; font-size: .92rem; }
+  .person .where { color: var(--faint); font-size: .85rem; margin-bottom: .5rem; }
+  .traits { font-size: .82rem; color: var(--faint); margin: .4rem 0; }
+  .bars { font-size: .85rem; margin: .4rem 0; }
+  .bar { display: inline-block; height: .5rem; border-radius: 3px; vertical-align: middle;
+    background: var(--bell); }
+  .barbg { display: inline-block; width: 90px; height: .5rem; border-radius: 3px;
+    background: var(--line); vertical-align: middle; margin: 0 .3rem; }
+  .rels { font-size: .8rem; color: var(--faint); margin-top: .5rem; }
+  .rels span { white-space: nowrap; }
+  .mem { font-size: .82rem; border-top: 1px dotted var(--line); margin-top: .6rem;
+    padding-top: .5rem; }
+  .mem .kind { display: inline-block; font-size: .68rem; text-transform: uppercase;
+    letter-spacing: .05em; color: #fff; background: var(--faint); border-radius: 3px;
+    padding: .02rem .35rem; margin-right: .35rem; }
+  .mem .kind.belief { background: var(--warm); }
+  .mem .kind.reflection { background: var(--bell); }
+  .mem .kind.event { background: #6a7a5a; }
+  .systems { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: .8rem; }
+  .sys { background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+    padding: .8rem 1rem; font-size: .9rem; }
+  .sys h4 { margin: 0 0 .3rem; color: var(--bell); }
+  .risk-high { color: var(--warn); font-weight: bold; }
+  .ruling { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--warm);
+    padding: .8rem 1.1rem; border-radius: 4px; margin-top: 1rem; }
+  footer { margin-top: 3rem; color: var(--faint); font-size: .85rem; text-align: center; }
+  a { color: var(--bell); }
+  .err { color: var(--warn); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="town-name">Bellwater</h1>
+    <div class="sub" id="day-line">loading the town…</div>
+  </header>
+  <div id="content"></div>
+  <footer>
+    ClaudeTown · a generative society where every choice is the characters' own ·
+    <a href="logs/">read the daily logs</a>
+  </footer>
+</div>
+<script>
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct = v => Math.round((v || 0) * 100) + '%';
+
+function bar(value, max) {
+  const w = Math.max(2, Math.min(90, (value / max) * 90));
+  return `<span class="barbg"><span class="bar" style="width:${w}px"></span></span>`;
+}
+
+function person(c) {
+  const traits = (c.traits || []).join(' · ');
+  const rels = Object.entries(c.relationships || {}).map(([n, r]) =>
+    `<span>${esc(n)} <b>${(r.score>=0?'+':'')+r.score}</b></span>`).join(' · ');
+  const mems = (c.memories || []).slice(-3).reverse().map(m =>
+    `<div class="mem"><span class="kind ${esc(m.kind)}">${esc(m.kind)}</span>${esc(m.text)}</div>`).join('');
+  return `<div class="person">
+    <h3>${esc(c.name)}</h3>
+    <div class="role">${esc(c.role)}</div>
+    <div class="where">at ${esc(c.location || 'home')}</div>
+    <div class="traits">${esc(traits)}</div>
+    <div class="bars">health ${bar(c.health,100)} ${c.health} &nbsp; coin ${bar(c.coin,120)} ${c.coin}</div>
+    <div class="rels">${rels}</div>
+    ${mems}
+  </div>`;
+}
+
+function systemCard(name, s) {
+  const rows = Object.entries(s).filter(([k]) => k !== 'note').map(([k, v]) => {
+    let val = typeof v === 'number' ? (v <= 1 ? pct(v) : v) : esc(v);
+    if (k === 'overflow_risk' && v === 'high') val = `<span class="risk-high">${val}</span>`;
+    return `<div>${esc(k.replace(/_/g,' '))}: ${val}</div>`;
+  }).join('');
+  return `<div class="sys"><h4>${esc(name)}</h4>${rows}
+    ${s.note ? `<div style="color:var(--faint);font-size:.82rem;margin-top:.4rem">${esc(s.note)}</div>` : ''}</div>`;
+}
+
+fetch('state.json?_=' + Date.now()).then(r => r.json()).then(state => {
+  const t = state.town;
+  document.getElementById('town-name').textContent = t.name || 'Bellwater';
+  document.getElementById('day-line').textContent =
+    state.day === 0 ? 'Day 000 — the founding' : `Day ${String(state.day).padStart(3,'0')}`;
+
+  const stats = [
+    ['ration', t.water_ration],
+    ['mood', t.public_mood],
+    ['council head', t.council && t.council.head],
+    ['cistern', pct(t.systems.water.cistern_level)],
+    ['food', '~' + t.systems.food.stores_days + ' days'],
+    ['treasury', (t.resources.coin_treasury) + ' coin'],
+  ].map(([k, v]) => `<span class="stat"><b>${esc(k)}</b> ${esc(v)}</span>`).join('');
+
+  const people = (state.characters || []).map(person).join('');
+  const sys = Object.entries(t.systems).map(([n, s]) => systemCard(n, s)).join('');
+  const ruling = t.council && t.council.last_ruling
+    ? `<div class="ruling"><b>The council's last word:</b> ${esc(t.council.last_ruling)}</div>` : '';
+
+  document.getElementById('content').innerHTML = `
+    <div class="founding">${esc(t.founded_story || '')}</div>
+    <div class="stats">${stats}</div>
+    <h2>The people of ${esc(t.name)}</h2>
+    <div class="grid">${people}</div>
+    <h2>The town's systems</h2>
+    <div class="systems">${sys}</div>
+    ${ruling}`;
+}).catch(e => {
+  document.getElementById('day-line').innerHTML =
+    '<span class="err">Could not load state.json — ' + esc(e.message) + '</span>';
+});
+</script>
+</body>
+</html>

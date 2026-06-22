@@ -1,0 +1,203 @@
+{
+  "day": 0,
+  "founded": "2026-06-22",
+  "last_run": null,
+  "town": {
+    "name": "Bellwater",
+    "founded_story": "Three generations ago a handful of families followed a copper-tasting creek up out of the dust and found, at the foot of a limestone scarp, a spring that never stopped. They called it the bell because on still mornings the water rang as it fell into the hollow it had carved. They built downslope of it: terraced gardens cut into the hill, a cistern hewn from the soft stone, a settling pond at the low end where the used water could rest and clear. For two generations the bell rang and Bellwater grew to a few dozen souls. Then, four summers ago, the rains thinned and an upstream channel of the scarp slumped and choked. The bell went quiet. The spring still gives — but a trickle now, where there was a voice. The cistern that was always full is half a year from empty. The council rations the water by the jug, and every household measures its thirst against its neighbor's.",
+    "roster": ["Mara Quill", "Tobias Fenn", "Oda Brightwater", "Calla Reed", "Bram Holloway", "Hesper Vane"],
+    "resources": {
+      "water_cistern_fraction": 0.55,
+      "food_stores_days": 12,
+      "coin_treasury": 340,
+      "timber": 18,
+      "medicine": 6,
+      "seed_grain": 9
+    },
+    "systems": {
+      "water": {
+        "spring_flow": "still falling, slower each season",
+        "flow_rate": 0.6,
+        "cistern_level": 0.55,
+        "note": "The bell is silent; the spring seeps where it once poured. Tobias Fenn keeps the tap and the tally."
+      },
+      "sewage": {
+        "settling_pond_load": 0.68,
+        "overflow_risk": "moderate",
+        "note": "The settling pond at the low end clears greywater for the lower terraces, but it was built for a fuller town and never relined. In a wet spell it backs toward Calla's beans."
+      },
+      "food": {
+        "terrace_yield": "poor",
+        "stores_days": 12,
+        "note": "Terraced beans, squash, and barley, plus six goats. The upper terraces dried first; Calla has pulled her plantings down to the wetter rows."
+      },
+      "work": {
+        "note": "A barter-and-coin economy. Oda's brewhouse is the one place that turns water into coin, which is exactly the argument against it. Bram hires out his back and his shovel. Linus the peddler comes up the road every week or two with salt, iron, and news.",
+        "trades": {
+          "Mara Quill": "council head, keeper of the tally-book",
+          "Tobias Fenn": "well-keeper, controls the spring tap",
+          "Oda Brightwater": "brewer, runs the Bell brewhouse and common room",
+          "Calla Reed": "grower, tends the terraces and goats",
+          "Bram Holloway": "digger and laborer, would-be drainworks engineer",
+          "Hesper Vane": "healer and herbalist, keeper of the town's memory"
+        }
+      },
+      "politics": {
+        "structure": "A council of three sets the water ration each day. The head holds the deciding voice and the tally-book of who has drawn what. Seats are held by consent, not vote — which works until it doesn't.",
+        "council_members": ["Mara Quill", "Tobias Fenn", "Hesper Vane"]
+      }
+    },
+    "water_ration": "8 litres per person",
+    "public_mood": "uneasy",
+    "council": {
+      "head": "Mara Quill",
+      "members": ["Mara Quill", "Tobias Fenn", "Hesper Vane"],
+      "last_ruling": "Founding: ration held at 8 litres per person while the cistern is watched."
+    }
+  },
+  "locations": {
+    "The Spring & Cistern": "The high end of town, against the scarp. The dry stone bell-hollow, the carved cistern, and the brass tap Tobias guards. The most contested ground in Bellwater.",
+    "The Council Hall": "A single long room with the tally-book chained to the table. Mara holds court here; the council meets at the table's head.",
+    "The Bell Brewhouse": "Oda's place, named for the silent spring with a brewer's irony. The common room is where the town actually argues, drinks its thin beer, and forgives.",
+    "The Terraces": "Stone-cut steps of garden down the hillside, drying from the top. Calla's whole world, and the goats'.",
+    "The Settling Pond": "The low end, where greywater clears. Bram thinks he can reline and extend it; it backs up when neglected.",
+    "Hesper's Cottage": "A herb-hung room near the terraces where the sick and the worried both come. The closest thing Bellwater has to a confessional.",
+    "The Road": "The dusty track down to the lowlands, where Linus the peddler appears and the wider world leaks in."
+  },
+  "characters": [
+    {
+      "name": "Mara Quill",
+      "age": 52,
+      "role": "council head",
+      "location": "The Council Hall",
+      "home": "A plain house beside the hall",
+      "personality": "Mara has held Bellwater together through four dry years by being the one person who will say the unpopular true thing out loud. She is fair almost to a fault, keeps the tally-book honest, and is privately exhausted by the weight of deciding who goes thirsty. She believes the town survives only if it stays one town, and she will spend her own standing to keep it from splitting.",
+      "traits": ["pragmatic", "weary", "fair-minded", "stubborn", "tired of being right"],
+      "coin": 70,
+      "health": 78,
+      "relationships": {
+        "Tobias Fenn": {"score": 1, "note": "her well-keeper and her sharpest critic; she needs his vigilance and resents his suspicion"},
+        "Hesper Vane": {"score": 3, "note": "her oldest ally on the council and the one voice she trusts"},
+        "Oda Brightwater": {"score": 0, "note": "the brewer whose water-use she keeps having to defend or curb"},
+        "Bram Holloway": {"score": 2, "note": "a young digger with big ideas she half-believes in"},
+        "Calla Reed": {"score": 1, "note": "feeds the town and blames the council; Mara can't fault her for either"}
+      },
+      "memories": [
+        {"kind": "event", "text": "Four summers ago I watched the bell go silent for the first time. I told the families it would come back. It has not, and they remember that I said it.", "day": 0, "importance": 9, "last_recalled": 0},
+        {"kind": "belief", "text": "If Bellwater splits into the thirsty and the watered, it is finished — so the ration must fall on everyone the same, even me.", "day": 0, "importance": 10, "last_recalled": 0},
+        {"kind": "reflection", "text": "Tobias counts every jug as if water were honesty itself. He is not wrong, only hard. I keep him close because the day I stop being able to answer him is the day the tally stops meaning anything.", "day": 0, "importance": 7, "last_recalled": 0}
+      ]
+    },
+    {
+      "name": "Tobias Fenn",
+      "age": 45,
+      "role": "well-keeper",
+      "location": "The Spring & Cistern",
+      "home": "A lean-to by the cistern, where he can hear the tap",
+      "personality": "Tobias guards the spring tap with the zeal of a man who has seen what people do when they think no one is counting. He is meticulous, incorruptible, and convinced the ration is too generous — that Mara's fairness is slow waste. He distrusts the brewhouse on principle: water turned to beer is water poured on the ground. He is not cruel, but he mistakes severity for virtue.",
+      "traits": ["meticulous", "suspicious", "incorruptible", "severe", "lonely"],
+      "coin": 40,
+      "health": 81,
+      "relationships": {
+        "Mara Quill": {"score": 1, "note": "the head he serves and second-guesses; he thinks her kindness will drain the cistern dry"},
+        "Oda Brightwater": {"score": -2, "note": "the brewer he is sure is the town's biggest waste of water"},
+        "Hesper Vane": {"score": 1, "note": "the only one whose claim on water — for the sick — he never questions"},
+        "Bram Holloway": {"score": 0, "note": "the digger who keeps proposing to alter his spring; he is wary"},
+        "Calla Reed": {"score": 1, "note": "she at least turns water into food, which he respects"}
+      },
+      "memories": [
+        {"kind": "event", "text": "Last winter I caught two households drawing twice their ration after dark. I posted the count on the hall door. They have not forgiven me, and the night-drawing stopped.", "day": 0, "importance": 8, "last_recalled": 0},
+        {"kind": "belief", "text": "Every jug Oda turns into beer is a jug stolen from a dry season we cannot see coming.", "day": 0, "importance": 9, "last_recalled": 0},
+        {"kind": "reflection", "text": "They think I love the counting. I do not. I love that as long as I count, no child here goes thirsty because an adult lied. That is the whole of it.", "day": 0, "importance": 7, "last_recalled": 0}
+      ]
+    },
+    {
+      "name": "Oda Brightwater",
+      "age": 38,
+      "role": "brewer",
+      "location": "The Bell Brewhouse",
+      "home": "Rooms above the brewhouse",
+      "personality": "Oda runs the one place in Bellwater where people are still glad to be alive. She brews a thin, decent beer, pours generously when she shouldn't, and argues that a town with nothing to gather around is already dead, water or no. She resents being cast as the town's waste when her brewhouse is also its treasury and its glue. Beneath the warmth she is frightened: cut her water and she loses everything she is.",
+      "traits": ["charismatic", "generous", "defiant", "warm", "secretly frightened"],
+      "coin": 95,
+      "health": 74,
+      "relationships": {
+        "Tobias Fenn": {"score": -2, "note": "the well-keeper who would shut her down to save a jug; she gives as good as she gets"},
+        "Mara Quill": {"score": 0, "note": "the head who keeps having to rule on her water; Oda can't tell if Mara is shield or threat"},
+        "Calla Reed": {"score": 2, "note": "fellow maker, fellow grumbler against the tap; an easy ally"},
+        "Bram Holloway": {"score": 2, "note": "drinks at the Bell and dreams aloud; she likes his nerve"},
+        "Hesper Vane": {"score": 1, "note": "the healer who never judges her pours, only counts the cost"}
+      },
+      "memories": [
+        {"kind": "event", "text": "When the bell first went quiet, I kept the common room open and free for a week so the town would have somewhere to be afraid together. It nearly ruined me. I would do it again.", "day": 0, "importance": 8, "last_recalled": 0},
+        {"kind": "reflection", "text": "Tobias looks at my mash tun and sees a hole in the cistern. He has never once asked what the room above it is worth to people on a bad night.", "day": 0, "importance": 6, "last_recalled": 0}
+      ]
+    },
+    {
+      "name": "Calla Reed",
+      "age": 41,
+      "role": "grower",
+      "location": "The Terraces",
+      "home": "A stone hut at the head of the terraces",
+      "personality": "Calla feeds Bellwater and says little about it. She is stubborn, exact, and out of patience with a council that rations the water her beans need while the cistern is debated in a warm hall. The upper terraces have died under her hands and she takes each dry row personally. She is not political, but she is reaching the point where being ignored will make her so.",
+      "traits": ["stubborn", "exact", "taciturn", "proud", "running short on patience"],
+      "coin": 55,
+      "health": 72,
+      "relationships": {
+        "Mara Quill": {"score": 1, "note": "the head who hears her out and still cuts her water; respect with an edge"},
+        "Oda Brightwater": {"score": 2, "note": "fellow maker and the only one who treats her grumbling as sense"},
+        "Tobias Fenn": {"score": 1, "note": "the well-keeper who at least respects that she grows food, not beer"},
+        "Bram Holloway": {"score": 1, "note": "the digger who keeps promising her the settling pond won't flood her beans again"},
+        "Hesper Vane": {"score": 2, "note": "trades herbs and seedlings with her; a quiet friendship"}
+      },
+      "memories": [
+        {"kind": "event", "text": "This spring the top three terraces failed for good. I pulled the dead plantings myself and did not tell anyone for a week. The town eats from four rows now where it used to eat from seven.", "day": 0, "importance": 9, "last_recalled": 0},
+        {"kind": "belief", "text": "The council debates water in a dry hall while my beans die in the sun. Food is water you can chew, and no one counts it on the tally.", "day": 0, "importance": 8, "last_recalled": 0}
+      ]
+    },
+    {
+      "name": "Bram Holloway",
+      "age": 24,
+      "role": "digger",
+      "location": "The Settling Pond",
+      "home": "A bunk in the brewhouse loft he rents from Oda",
+      "personality": "Bram is the youngest voice in town and the only one still sure the problem can be solved rather than only endured. He has a scheme to reline and extend the settling pond and another to sink a deeper shaft beside the spring. Half the town finds him naive; he finds half the town defeated. He looks up to Mara and wants, badly, to be the one who fixes Bellwater rather than just digging its graves.",
+      "traits": ["ambitious", "idealistic", "tireless", "naive", "hungry to matter"],
+      "coin": 30,
+      "health": 88,
+      "relationships": {
+        "Mara Quill": {"score": 2, "note": "the head he wants to impress and half-worships"},
+        "Oda Brightwater": {"score": 2, "note": "his landlord and champion; the Bell is where his ideas get a hearing"},
+        "Tobias Fenn": {"score": 0, "note": "the well-keeper who guards the very spring Bram wants to dig beside; an obstacle and a teacher"},
+        "Calla Reed": {"score": 1, "note": "he's promised to fix the pond that floods her beans; he means to keep it"},
+        "Hesper Vane": {"score": 1, "note": "the healer who listens to his schemes without laughing"}
+      },
+      "memories": [
+        {"kind": "event", "text": "I drew the relining of the settling pond in charcoal on the brewhouse wall and a dozen people stopped to look. Then Tobias said a boy with a shovel doesn't dig beside a dying spring, and the looking stopped.", "day": 0, "importance": 7, "last_recalled": 0},
+        {"kind": "reflection", "text": "Everyone older than me has decided Bellwater is a thing to be managed gently downhill. I haven't decided that. Maybe that's just not having lived long enough to be tired.", "day": 0, "importance": 6, "last_recalled": 0}
+      ]
+    },
+    {
+      "name": "Hesper Vane",
+      "age": 67,
+      "role": "healer",
+      "location": "Hesper's Cottage",
+      "home": "The herb-hung cottage near the terraces",
+      "personality": "Hesper has buried two generations of Bellwater and remembers what everyone else has chosen to forget. She heals with herbs and with listening, sits on the council as its conscience, and trusts no single person's account of a quarrel — including her own. She is the town's memory and increasingly its mediator. She knows the spring's true history and suspects the slump upstream might be cleared, but she has not yet decided whom to tell.",
+      "traits": ["observant", "patient", "wry", "discreet", "carries old secrets"],
+      "coin": 50,
+      "health": 70,
+      "relationships": {
+        "Mara Quill": {"score": 3, "note": "her closest ally on the council; they have held the town together between them"},
+        "Tobias Fenn": {"score": 1, "note": "the well-keeper whose severity she tempers; she alone can argue him down"},
+        "Oda Brightwater": {"score": 1, "note": "the brewer she defends without quite approving of"},
+        "Calla Reed": {"score": 2, "note": "a friend in seedlings and silence"},
+        "Bram Holloway": {"score": 1, "note": "the young digger whose hope she guards like a flame in wind"}
+      },
+      "memories": [
+        {"kind": "event", "text": "My grandmother helped carve the cistern. She told me the spring failed once before, in her girlhood, and came back when the men cleared a fall of rock upstream. I have told no one. I am not yet sure it is mercy to give them that hope.", "day": 0, "importance": 10, "last_recalled": 0},
+        {"kind": "belief", "text": "A town does not die of thirst first. It dies of each person deciding their own need is the honest one. My work is to keep that day off.", "day": 0, "importance": 9, "last_recalled": 0}
+      ]
+    }
+  ]
+}
