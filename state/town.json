@@ -2,6 +2,7 @@
   "name": "Hollowmere",
   "day": 0,
   "population": 6,
+  "roster": ["brenna", "cael", "oda", "pell", "tomas", "wren"],
   "founded_year": "40 years ago, on the shore of the mere",
   "locations": [
     "the Cistern Square",

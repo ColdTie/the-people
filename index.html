@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hollowmere — a town on a shrinking lake</title>
+<style>
+  :root {
+    --ink: #2b2620;
+    --faded: #6a5f4f;
+    --parch: #f3ead7;
+    --parch-2: #e9dcc1;
+    --card: #fbf5e6;
+    --line: #d8c9a8;
+    --water: #4f8c8a;
+    --food: #9c7b3a;
+    --mood: #b1693f;
+    --danger: #a33a2a;
+    --accent: #7a5c2e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 500px at 50% -10%, #fbf3df, transparent),
+      linear-gradient(#efe4cb, #e6d8ba);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 80px; }
+  header.hero { text-align: center; padding: 18px 0 8px; }
+  header.hero h1 {
+    font-size: 2.6rem; letter-spacing: 0.04em; margin: 0;
+    font-variant: small-caps;
+  }
+  header.hero .sub { color: var(--faded); font-style: italic; margin-top: 4px; }
+  .day-badge {
+    display: inline-block; margin-top: 14px; padding: 4px 16px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--parch); color: var(--accent);
+    font-variant: small-caps; letter-spacing: 0.08em; font-size: 0.95rem;
+  }
+  h2.section {
+    font-variant: small-caps; letter-spacing: 0.06em; font-weight: normal;
+    color: var(--accent); border-bottom: 1px solid var(--line);
+    padding-bottom: 6px; margin: 40px 0 18px;
+  }
+
+  /* vitals */
+  .vitals { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .meter { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .meter .label { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--faded); }
+  .meter .label b { color: var(--ink); font-weight: 600; }
+  .bar { height: 9px; border-radius: 6px; background: var(--parch-2); margin-top: 8px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; border-radius: 6px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .badge {
+    background: var(--parch); border: 1px solid var(--line); border-radius: 8px;
+    padding: 6px 12px; font-size: 0.85rem;
+  }
+  .badge b { color: var(--accent); }
+  .badge.warn b { color: var(--danger); }
+
+  /* residents */
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 0 #fff inset; }
+  .card h3 { margin: 0; font-size: 1.2rem; }
+  .card .role { color: var(--faded); font-style: italic; font-size: 0.9rem; margin-bottom: 8px; }
+  .card .where { font-size: 0.85rem; color: var(--accent); }
+  .traits { margin: 8px 0; }
+  .pill { display: inline-block; font-size: 0.72rem; background: var(--parch-2); border-radius: 999px; padding: 2px 9px; margin: 2px 4px 2px 0; color: var(--faded); }
+  .mini { font-size: 0.8rem; color: var(--faded); margin: 10px 0 2px; font-variant: small-caps; letter-spacing: 0.05em; }
+  .rel { font-size: 0.85rem; margin: 3px 0; }
+  .rel b { color: var(--ink); }
+  .mem { font-size: 0.83rem; color: #524a3b; border-left: 2px solid var(--line); padding-left: 9px; margin: 6px 0; }
+  .mem.belief { border-left-color: var(--accent); color: var(--accent); font-style: italic; }
+  .health.bar { width: 120px; display: inline-block; vertical-align: middle; margin-left: 6px; }
+
+  /* chronicle */
+  .chronicle-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  select { font-family: inherit; font-size: 0.95rem; padding: 5px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+  .chronicle { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 28px 26px; margin-top: 16px; }
+  .chronicle h1 { font-variant: small-caps; letter-spacing: 0.04em; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  .chronicle h2 { color: var(--accent); font-variant: small-caps; letter-spacing: 0.04em; margin-top: 28px; }
+  .chronicle h3 { margin-bottom: 2px; }
+  .chronicle hr { border: none; border-top: 1px solid var(--line); margin: 26px 0; }
+  .chronicle code { background: var(--parch-2); padding: 1px 5px; border-radius: 4px; }
+  .note { color: var(--faded); font-style: italic; }
+  footer { text-align: center; color: var(--faded); font-size: 0.8rem; margin-top: 60px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>Hollowmere</h1>
+    <div class="sub">a town on a shrinking lake, kept alive by one failing well</div>
+    <div class="day-badge" id="day-badge">loading…</div>
+  </header>
+
+  <h2 class="section">The town today</h2>
+  <div class="vitals" id="vitals"></div>
+  <div class="badges" id="badges"></div>
+
+  <h2 class="section">The townsfolk</h2>
+  <div class="people" id="people"></div>
+
+  <h2 class="section">The chronicle</h2>
+  <div class="chronicle-head">
+    <label for="day-select" class="note">Read the day:</label>
+    <select id="day-select"></select>
+  </div>
+  <div class="chronicle" id="chronicle"><p class="note">loading the chronicle…</p></div>
+
+  <footer>
+    ClaudeTown — every choice made by a language model from each character's memory and
+    situation. State lives in <code>state/*.json</code>; each day's story in <code>logs/</code>.
+  </footer>
+</div>
+
+<script>
+const pad3 = n => String(n).padStart(3, "0");
+const pct = (v, max) => Math.max(0, Math.min(100, Math.round((v / max) * 100)));
+
+async function getJSON(path) {
+  const r = await fetch(path, { cache: "no-store" });
+  if (!r.ok) throw new Error(path + " -> " + r.status);
+  return r.json();
+}
+async function getText(path) {
+  const r = await fetch(path, { cache: "no-store" });
+  if (!r.ok) throw new Error(path + " -> " + r.status);
+  return r.text();
+}
+
+function meter(label, value, max, color, suffix = "") {
+  const p = pct(value, max);
+  return `<div class="meter">
+    <div class="label"><span>${label}</span><b>${value}${suffix}</b></div>
+    <div class="bar"><span style="width:${p}%;background:${color}"></span></div>
+  </div>`;
+}
+
+function renderVitals(town) {
+  const r = town.resources, s = town.systems;
+  document.getElementById("vitals").innerHTML = [
+    meter("Cistern (water)", r.water, s.cistern_capacity, "var(--water)"),
+    meter("Food stores", r.food, 80, "var(--food)"),
+    meter("Public mood", Math.round(town.public_mood * 100), 100, "var(--mood)", "%"),
+    meter("Sanitation", Math.round(s.sanitation * 100), 100, "var(--water)", "%"),
+    meter("Aquifer health", Math.round(s.well.aquifer_health * 100), 100, "var(--accent)", "%"),
+  ].join("");
+
+  const risk = Math.round(s.disease_risk * 100);
+  document.getElementById("badges").innerHTML = [
+    `<div class="badge">Water ration <b>${Math.round(town.water_ration * 100)}%</b></div>`,
+    `<div class="badge ${s.well.pump_working ? "" : "warn"}">Pump <b>${s.well.pump_working ? "working" : "broken"}</b></div>`,
+    `<div class="badge ${risk >= 35 ? "warn" : ""}">Disease risk <b>${risk}%</b></div>`,
+    `<div class="badge">Town purse <b>${r.coin} coin</b></div>`,
+    `<div class="badge">Council head <b>${(town.council || {}).head || "—"}</b></div>`,
+  ].join("");
+}
+
+function renderPerson(c) {
+  const traits = (c.traits || []).map(t => `<span class="pill">${t}</span>`).join("");
+  const rels = Object.entries(c.relationships || {})
+    .map(([k, v]) => `<div class="rel"><b>${k}:</b> ${v}</div>`).join("");
+  const mems = (c.memories || []).slice(-4).reverse().map(m =>
+    `<div class="mem ${m.kind === "belief" ? "belief" : ""}">${m.text}</div>`).join("");
+  const health = Math.round((c.health ?? 1) * 100);
+  return `<div class="card">
+    <h3>${c.name}</h3>
+    <div class="role">${c.role}</div>
+    <div class="where">at ${c.location}
+      &nbsp;·&nbsp; ${c.coin ?? 0} coin
+      &nbsp;·&nbsp; health
+      <span class="health bar"><span style="width:${health}%;background:var(--mood)"></span></span>
+    </div>
+    <div class="traits">${traits}</div>
+    <div class="mini">how they see the town</div>${rels}
+    <div class="mini">lately on their mind</div>${mems}
+  </div>`;
+}
+
+// --- tiny markdown renderer (headings, hr, lists, bold/italic/code) ---------
+function inline(s) {
+  return s
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+}
+function markdown(md) {
+  const out = [];
+  let list = false, para = [];
+  const flushPara = () => { if (para.length) { out.push("<p>" + inline(para.join(" ")) + "</p>"); para = []; } };
+  const flushList = () => { if (list) { out.push("</ul>"); list = false; } };
+  for (const raw of md.split("\n")) {
+    const line = raw.replace(/\s+$/, "");
+    if (/^###\s+/.test(line)) { flushPara(); flushList(); out.push("<h3>" + inline(line.slice(4)) + "</h3>"); }
+    else if (/^##\s+/.test(line)) { flushPara(); flushList(); out.push("<h2>" + inline(line.slice(3)) + "</h2>"); }
+    else if (/^#\s+/.test(line)) { flushPara(); flushList(); out.push("<h1>" + inline(line.slice(2)) + "</h1>"); }
+    else if (/^---+\s*$/.test(line)) { flushPara(); flushList(); out.push("<hr>"); }
+    else if (/^\s*-\s+/.test(line)) { flushPara(); if (!list) { out.push("<ul>"); list = true; } out.push("<li>" + inline(line.replace(/^\s*-\s+/, "")) + "</li>"); }
+    else if (line.trim() === "") { flushPara(); flushList(); }
+    else { para.push(line); }
+  }
+  flushPara(); flushList();
+  return out.join("\n");
+}
+
+async function renderLog(day) {
+  const el = document.getElementById("chronicle");
+  try {
+    const md = await getText(`logs/day-${pad3(day)}.md`);
+    el.innerHTML = markdown(md);
+  } catch (e) {
+    el.innerHTML = `<p class="note">No chronicle for day ${day} yet.</p>`;
+  }
+}
+
+async function main() {
+  let town;
+  try {
+    town = await getJSON("state/town.json");
+  } catch (e) {
+    document.getElementById("day-badge").textContent = "could not load town state";
+    document.getElementById("vitals").innerHTML =
+      `<p class="note">Could not load <code>state/town.json</code>. ` +
+      `If you opened this file directly, serve it over HTTP instead ` +
+      `(e.g. <code>python -m http.server</code>) or view it via GitHub Pages.</p>`;
+    return;
+  }
+  document.getElementById("day-badge").textContent =
+    town.day === 0 ? "Day 000 — the founding" : "Day " + pad3(town.day);
+  renderVitals(town);
+
+  const roster = town.roster || [];
+  const people = await Promise.all(
+    roster.map(id => getJSON(`state/characters/${id}.json`).catch(() => null)));
+  document.getElementById("people").innerHTML =
+    people.filter(Boolean).sort((a, b) => a.name.localeCompare(b.name))
+      .map(renderPerson).join("");
+
+  const sel = document.getElementById("day-select");
+  for (let d = town.day; d >= 0; d--) {
+    const o = document.createElement("option");
+    o.value = d;
+    o.textContent = d === 0 ? "Day 000 — the founding" : "Day " + pad3(d);
+    sel.appendChild(o);
+  }
+  sel.value = town.day;
+  sel.addEventListener("change", () => renderLog(Number(sel.value)));
+  renderLog(town.day);
+}
+main();
+</script>
+</body>
+</html>

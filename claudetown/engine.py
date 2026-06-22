@@ -167,3 +167,83 @@ def reflect(char: dict, town: dict, stream: MemoryStream) -> str:
     stream.add(f"Day {town['day']} reflection: {reflection}", town["day"],
                importance=8, kind="reflection")
     return reflection
+
+
+# Stanford's agents reflect not every day but when enough has piled up, and those
+# reflections layer into durable conclusions that behave like personality. We carry
+# a per-character "reflection debt" that grows with each memory's importance; when
+# it crosses the threshold, the character synthesises one settled belief.
+REFLECTION_THRESHOLD = 60
+
+
+def maybe_synthesize_belief(char: dict, town: dict,
+                            stream: MemoryStream) -> str | None:
+    """If enough has happened, distil a durable belief from salient memories."""
+    today_weight = sum(m.importance for m in stream.memories if m.day == town["day"])
+    debt = char.get("reflection_debt", 0) + today_weight
+    if debt < REFLECTION_THRESHOLD:
+        char["reflection_debt"] = debt
+        return None
+    char["reflection_debt"] = 0
+    salient = stream.retrieve(
+        f"who I am, the people of Hollowmere, the water, what I have learned",
+        town["day"], k=10)
+    mem_text = "\n".join(f"- {m.text}" for m in salient)
+    prompt = (
+        f"Look back across what you have lived through:\n{mem_text}\n\n"
+        "Step back from any single day. State ONE durable conviction you now hold "
+        "about Hollowmere, its future, or a particular person in it — the kind of "
+        "settled belief that shapes how you'll act from now on. One or two sentences."
+    )
+    try:
+        belief = complete(_persona(char), prompt, max_tokens=200)
+    except Exception:
+        return None
+    stream.add(f"Belief (formed day {town['day']}): {belief}", town["day"],
+               importance=9, kind="belief")
+    return belief
+
+
+def council_decision(head: dict, town: dict, stream: MemoryStream,
+                     system_notes: list[str]) -> dict | None:
+    """The council head re-decides tomorrow's water ration in light of today.
+
+    The ration is the town's central rule and its sharpest tension. Letting it be
+    re-chosen each day — rather than fixed forever — is what makes the choice carry
+    consequences. The decision is bounded (30%-100%) and validated.
+    """
+    res = town["resources"]
+    sysd = town["systems"]
+    notes = "\n".join(f"- {n}" for n in system_notes)
+    relevant = stream.retrieve("water ration cistern well fields unrest decision",
+                               town["day"], k=6)
+    mem_text = "\n".join(f"- {m.text}" for m in relevant) or "- (nothing specific)"
+    prompt = (
+        f"As head of the council, you must set the water ration for tomorrow. "
+        f"Today's ration was {int(town['water_ration']*100)}%.\n"
+        f"After today the cistern holds {res['water']} (capacity "
+        f"{sysd['cistern_capacity']}), food stores are {res['food']}, the aquifer "
+        f"is at {sysd['well']['aquifer_health']}, sanitation {sysd['sanitation']}, "
+        f"disease risk {sysd['disease_risk']}, public mood {town['public_mood']}.\n"
+        f"What today did to the town:\n{notes}\n\n"
+        f"On your mind:\n{mem_text}\n\n"
+        "Decide. A tighter ration saves water but starves the fields and angers "
+        "people; a looser one calms them but empties the cistern faster. Return "
+        'JSON with keys: "ration" (a number between 0.3 and 1.0), "rationale" '
+        "(1-2 sentences, in your own voice, for the day's record)."
+    )
+    try:
+        result = complete_json(_persona(head), prompt, max_tokens=300)
+        new_ration = float(result.get("ration", town["water_ration"]))
+    except Exception:
+        return None
+    new_ration = max(0.3, min(1.0, round(new_ration, 2)))
+    old = town["water_ration"]
+    town["water_ration"] = new_ration
+    rationale = str(result.get("rationale", "")).strip()
+    stream.add(
+        f"Day {town['day']} council ruling: set the ration to "
+        f"{int(new_ration*100)}% (was {int(old*100)}%). {rationale}",
+        town["day"], importance=8, kind="reflection")
+    return {"old": old, "new": new_ration, "rationale": rationale}
+

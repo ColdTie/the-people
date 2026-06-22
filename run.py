@@ -75,12 +75,25 @@ def main() -> int:
         # 3. The town's systems tick forward; scarcity bites or eases.
         system_notes = world.run_systems(town)
 
-        # 4. Everyone reflects on the day.
+        # 3b. The council head re-decides tomorrow's water ration in light of today.
+        head_name = town.get("council", {}).get("head")
+        head = next((c for c in characters if c["name"] == head_name), None)
+        ruling = None
+        if head is not None:
+            ruling = engine.council_decision(head, town, streams[head["id"]],
+                                             system_notes)
+
+        # 4. Everyone reflects on the day, and may distil a durable belief.
         reflections: dict[str, str] = {}
+        beliefs: dict[str, str] = {}
         for c in characters:
             reflections[c["id"]] = engine.reflect(c, town, streams[c["id"]])
+            belief = engine.maybe_synthesize_belief(c, town, streams[c["id"]])
+            if belief:
+                beliefs[c["id"]] = belief
 
         # 5. Persist memory streams back onto the characters and save.
+        town["roster"] = sorted(c["id"] for c in characters)
         for c in characters:
             c["memories"] = streams[c["id"]].to_list()
             c.pop("plan", None)
@@ -95,11 +108,21 @@ def main() -> int:
             sections.append(f"*Plan:* {plans[c['id']]}")
             for rec in block_records[c["id"]]:
                 sections.append(f"- **{rec['block'].title()}:** {rec['narrative']}")
-            sections.append(f"\n*By nightfall:* {reflections[c['id']]}\n")
+            sections.append(f"\n*By nightfall:* {reflections[c['id']]}")
+            if c["id"] in beliefs:
+                sections.append(f"\n*A conviction settles in:* {beliefs[c['id']]}\n")
+            else:
+                sections.append("")
         if exchanges:
             sections.append("## Where paths crossed\n")
             sections.extend(exchanges)
             sections.append("")
+        if ruling:
+            sections.append("## From the Council Stone\n")
+            sections.append(
+                f"{head_name} set tomorrow's water ration to "
+                f"**{int(ruling['new']*100)}%** (it had been "
+                f"{int(ruling['old']*100)}%). {ruling['rationale']}\n")
         sections.append("## The town itself\n")
         sections.extend(f"- {n}" for n in system_notes)
 

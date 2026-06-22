@@ -7,8 +7,22 @@ personality, remembered history, and present situation. The point is to watch th
 over time and find the characters' decisions genuinely interesting: surprising,
 consistent with who they are, and shaped by scarcity that actually bites.
 
-Text-only for now, but **all state lives in JSON** so a browser or Godot front-end can
-render it later without touching the engine.
+**All state lives in JSON**, and a dependency-free browser front-end (`index.html`)
+renders it directly — open the published site to watch the town, its vitals, its
+people, and the daily chronicle.
+
+## Watching the town
+
+`index.html` is a single self-contained page (no build, no dependencies) that reads
+`state/town.json`, the residents in `state/characters/`, and the day logs in `logs/`,
+and renders Hollowmere: the cistern and aquifer levels, the water ration, public mood
+and disease risk, every resident with their traits, relationships, and recent
+memories, and a day-by-day chronicle. It is the GitHub Pages site for the repo. To
+preview locally, serve over HTTP (browsers block `fetch` from `file://`):
+
+```sh
+python -m http.server      # then open http://localhost:8000
+```
 
 ## Running
 
@@ -37,7 +51,14 @@ exits non-zero — it never fails silently or leaves state half-written.
 - **`claudetown/engine.py`** — the agent loop: perceive → plan → act (morning/
   afternoon/evening) → interact → reflect. Characters propose bounded effects on shared
   resources; the world validates and clamps them. ~8% of actions are deliberately
-  out of character, because people surprise you.
+  out of character, because people surprise you. Two further mechanics, drawn from the
+  generative-agents literature:
+  - **Layered reflection** — each character carries a "reflection debt" that grows with
+    the importance of what they live through; when it crosses a threshold they distil a
+    durable *belief* that then shapes how they act (after Park et al.'s Smallville).
+  - **A daily council ruling** — the council head re-decides the next day's water ration
+    in light of the day just lived, so the town's central rule is an actual recurring
+    choice with consequences, not a fixed constant.
 - **`run.py`** — advances the town by one day. The founding of the world (`day-000`)
   is a separate, one-time event and is **not** done here.
 
